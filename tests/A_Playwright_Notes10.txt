@@ -1,0 +1,44 @@
+//running debug mode
+npx playwright test + path(.spec.js)  +  --headed --debug
+
+npx playwright test tests/UI_10.spec.js --headed --debug
+
+
+=======================================================================================================================================
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< toBeHidden() >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+toBeHidden() Playwright’te bir assertion’dır; bir locator’ın “gizli” olmasını bekler ve bu durum gerçekleşene kadar (veya timeout’a kadar) bekleyerek testi buna göre geçer ya da fail eder. Gizli sayılması için genelde şu durumlardan biri geçerli olmalıdır: element DOM’da olmayabilir, display: none, visibility: hidden, opacity: 0 gibi görünmez durumda olabilir veya viewport dışında / kapalı bir detay içinde olabilir
+
+toBeHidden(), Playwright ekibinin ifadesiyle toBeVisible({ visible: false }) ile eşdeğer davranır; yani “görünür olmamasını” garanti eder, ama elementin mutlaka DOM’da olmasını şart koşmaz (hiç bulunmaması da testi geçirir).
+
+Ne zaman kullanılır?
+
+    Bir modal kapandı mı, loading spinner kayboldu mu gibi “artık görünmesin” beklediğiniz durumlarda.
+
+    Bir elementin tamamen yok olmasını değil, sadece kullanıcıya görünmemesini test etmek istediğinizde (not.toBeVisible() ile benzer ama isim olarak “gizli” niyeti daha nettir).
+
+=======================================================================================================================================
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<dialog pop-up>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+page.on("dialog", (dialog) => {
+console.log(dialog.message());
+dialog.accept();
+});
+
+Dialog terimi, web sayfasında kullanıcı ile etkileşim kurmak için ortaya çıkan bir açılır pencere veya pop-up mesajı anlamına gelir. Playwright'te page.on("dialog", (dialog) => {...}) ifadesi, sayfada bir dialog kutusu (örneğin alert, confirm veya prompt) açıldığında bu olayı dinlemek ve yakalamak için kullanılır. Burada dialog parametresi, açılan dialog kutusunu temsil eder ve onun üzerinden mesajı okumak (dialog.message()) veya kullanıcı onayı vermek için (dialog.accept()) metotları çağrılır.
+
+Bu nedenle "dialog" diyoruz çünkü bu kod, sayfadaki kullanıcıdan onay bekleyen açılır diyalog kutularını yakalamak ve yönetmek için olay dinleyicisi tanımlar. Dialog nesnesi, UI'daki modal veya alert türü pop-up'lar gibi kullanıcıyla etkileşim sunan öğeleri temsil eder ve bu pop-up'lar işlem akışını durdurabilir. Bu yüzden dialog'u kabul etmek (accept) veya reddetmek (dismiss) gerekir aksi halde testler takılır.
+
+Özetle, Playwright'te "dialog" terimi, JavaScript dialog kutularını belirtmek için kullanılır ve page.on("dialog") ise bu kutular açıldığında tetiklenen olaydır. Kodda dialog.accept() diyerek bu dialog'u kabul ediyoruz ve testi akışını devam ettiriyoruz.
+
+=======================================================================================================================================
+
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<iframe>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+test("Iframe", async ({ page }) => {
+  await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+
+  //switch to iframe from normal page
+  const framePage = page.frameLocator("#courses-iframe");
+  await framePage .getByRole("link", { name: "/all-access-subscription" }).click();
+
+});

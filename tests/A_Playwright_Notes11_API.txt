@@ -1,0 +1,14 @@
+====================================================================================
+url: https://rahulshettyacademy.com/client
+username:mali7yurt@gmail.com
+password:test01
+
+After accessing the home page successfully in ay browser;
+1) go do Network tab and check the response for Login
+2) token should be displayed
+3) then go to Local storage and get the token
+4) go to different browser and use the same url with the token placingin the local storage under the application again. 
+5) then the client should be access the home page successfully
+
+
+=======================================================================

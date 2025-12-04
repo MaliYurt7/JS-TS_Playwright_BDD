@@ -1,0 +1,23 @@
+ 
+ ===================================================================================================
+<<<<<<<<<<<<<<<<<<<<  getByLabel    >>>>>>>>>>>>>>>>>>>>>>>>
+ <div class="form-check form-check-inline">
+        <input class="form-check-input" id="inlineRadio2" name="inlineRadioOptions" type="radio" value="option2">
+        <label class="form-check-label" for="inlineRadio2">Employed</label>
+</div>
+
+NOTE: Yukardaki ornekte input tagli elmentteki id="inlineRadio2" ile label tagli elmentteki id="inlineRadio2" eslesiyor ve getByLabel calisiyor...
+ /*
+  getByLabel
+  <label class="form-check-label" for="exampleCheck1">Check me out if you Love IceCreams!</label>
+  <label for="exampleFormControlSelect1">Gender</label>
+  <label class="form-check-label" for="inlineRadio2">Employed</label>
+*/
+
+ ===================================================================================================
+<<<<<<<<<<<<<<<<<<<<  TestRunner    >>>>>>>>>>>>>>>>>>>>>>>>
+
+npx playwright test --ui ==Like a test runner by opening new window covering all test scenarios
+
+
+ ===================================================================================================
