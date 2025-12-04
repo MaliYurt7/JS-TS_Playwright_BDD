@@ -1,0 +1,210 @@
+Bölüm 23: Most commonly asked JavaScript Programming Interview Questions
+
+
+00:21 - Can a JavaScript object hold a function as a property? Explain with an example.
+
+
+Yes, a JavaScript object can absolutely hold a function as a property. When it does, that function is usually called a “method” of the object.
+Basic idea
+
+******In JavaScript, an object is just a collection of key–value pairs, and the value for a key can be anything: a number, string, another object, or a function. When a function is stored as a property, you call it using dot notation (or bracket notation), just like any other property access.
+Example with code
+
+Here is a simple example:
+
+javascript
+const person = {
+  name: "Alice",
+  age:30;
+
+  //anonymous function
+  greet: function () {
+    console.log("Hello, my name is " + this.name);
+  }
+  birthday() {
+    this.age += 1;
+    console.log(`Happy birthday! Now I'm ${this.age} years old.`);
+  }
+};
+
+// Calling the function property (method)
+person.greet(); // Output: Hello, my name is Alice
+
+In this example:
+
+    person is an object.
+
+    greet is a property whose value is a function.
+
+    person.greet() calls that function, and inside it, this refers to the person object.
+
+========================================================================================================================================================================================================================
+
+
+03:28 - What are anonymous functions in JavaScript? Define their syntax and implementation.
+
+***Anonymous functions in JavaScript are functions that are defined without a NAME and are usually used where a function is needed only once, such as in callbacks, event handlers, or immediately invoked functions. They are typically created as function expressions or arrow functions and are often assigned to variables or passed directly as arguments.
+
+****HERE IS NORMAL FUNCTION:
+
+Function  SUM (a, b) {
+  return a + b;
+};
+
+
+****HERE IS Anonymous FUNCTION:
+
+Basic syntax
+Anonymous function expression
+const add = function (a, b) {
+  return a + b;
+};
+
+console.log(add(2, 3)); // 5
+
+
+***** Here, the function has no name after the function keyword; add is just the variable holding that function.
+
+Anonymous arrow function
+
+const multiply = (x, y) => x * y;
+
+console.log(multiply(4, 5)); // 20
+
+Arrow functions are usually anonymous and provide a shorter syntax, especially useful for simple operations.
+
+Implementation in practice
+
+******* As a callback in array methods:
+
+const nums = [1, 2, 3];
+const squared = nums.map(function (n) {
+  return n * n;
+});
+
+The anonymous function is created inline and used once to map each value.​
+
+****As an event handler:
+button.addEventListener("click", function () {
+  console.log("Button clicked");
+});
+
+The function is defined without a name and runs only when the event fires.​
+
+
+*****As an IIFE (Immediately Invoked Function Expression):
+
+(function () {
+  console.log("Runs immediately");
+})();
+This anonymous function is defined and invoked right away, often used to create a private scope.​
+
+
+
+
+
+=======================================================================================================================================================================================================================
+
+07:22 - What is the difference between var, const, and let? Explain with an example.
+
+** In JavaScript, 'var', 'let', and 'const' are keywords for declaring variables, but they differ in scope, hoisting behavior, reassignment, and redeclaration. Introduced in ES6, 'let' and 'const' address limitations of 'var' by providing block scoping and preventing common bugs like variable leaks or unintended overwrites. Use 'const' by default for values that won't change, 'let' for those that will, and avoid 'var' in modern code due to its quirks.
+
+
+Scope Differences
+
+'var' has function or global scope, meaning it's accessible throughout the enclosing function or globally, which can lead to unexpected behavior outside blocks like 'if' statements. In contrast, 'let' and 'const' use block scope, limiting access to the nearest '{}' block, such as loops or conditionals. This makes 'let' and 'const' safer for modular code.
+
+Hoisting and Initialization
+
+All three are hoisted to the top of their scope, but 'var' initializes to 'undefined', allowing access (with potential errors) before declaration. 'let' and 'const' are hoisted without initialization, causing a 'ReferenceError' (Temporal Dead Zone) if accessed early. Hoisting with 'var' can introduce subtle bugs, while 'let'/'const' enforce declaration order.
+
+Reassignment and Redeclaration
+
+'var' allows both redeclaration and reassignment in the same scope, overwriting previous values. 'let' permits reassignment but not redeclaration in the same scope, throwing an error on duplicates. 'const' blocks both, but for objects/arrays, you can mutate contents (e.g., push to an array) without reassigning the reference.
+
+**Example Comparison**
+
+Consider this code demonstrating scope and reassignment:
+
+
+function example() {
+  // var example
+
+  var x=9;
+  console.log(x);//9
+  if (true) {
+    var x = 10;  // Function-scoped
+
+    console.log(x);//10
+  }
+  console.log(x); // 10 (accessible outside block)
+
+  
+
+  // let example
+	
+   let y = 10; 
+  console.log(y);//10
+
+  if (true) {
+    let y = 20;  // Block-scoped
+    console.log(y);//20
+
+    let z =30;
+    console.log(z);//30
+
+
+  }
+  console.log(y);//10
+  console.log(z); // ReferenceError: y is not defined
+  
+
+
+
+  // const example
+  const z = 30;
+  z = 40;  // TypeError: Assignment to constant variable
+  console.log(z); // Still 30 if reassignment fails
+}
+
+example();
+
+***Here, 'var x' leaks out of the 'if' block, but 'let y' does not; 'const z' prevents reassignment entirely. For mutable objects with 'const:'
+
+const arr = [1, 2];
+arr.push(3);  // Allowed: [1, 2, 3]
+arr = [4, 5]; // Error: Assignment to constant variable
+
+This shows const protects the reference but not internal changes.
+
+========================================================================================================================================================================================================================
+
+
+16:26 - Where are the push, pop, slice, shift, and unshift methods used when accessing array elements?
+========================================================================================================================================================================================================================
+
+
+23:19 - Is JavaScript Asynchronous? Prove with an example.
+========================================================================================================================================================================================================================
+
+
+27:53 - What are callback functions in JavaScript?
+========================================================================================================================================================================================================================
+
+38:09 - What are promises in JavaScript? Explain the difference between callback functions and promises with an example.
+========================================================================================================================================================================================================================
+
+49:15 - Create an inheritance relationship between a parent and child class. Invoke the parent constructor from the child class. Create main.js to call parent class methods from a child class object.
+========================================================================================================================================================================================================================
+
+55:21 - From the above code, explain how the super and these keywords help achieve the solution.
+========================================================================================================================================================================================================================
+
+01:00:05 - What is the difference between == and ===?
+========================================================================================================================================================================================================================
+
+01:03:32 - What is the difference between null and undefined in JavaScript?
+========================================================================================================================================================================================================================
+
+01:06:36 - A classic programming interview question that involves using array methods (filter, map, reduce), and JavaScript objects.
+========================================================================================================================================================================================================================
